@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="calculator">
+        <div class="display">
+            <input type="text" id="inputbox" value="0" placeholder="0" disabled>
+        </div>
+        <div class="row">
+            <button type="button" class="opr" onclick="clearInput()">AC</button>
+            <button type="button" class="opr" onclick="deleteLastChar()">DEL</button>
+            <button type="button" class="opr" onclick="updateInput('%')">%</button>
+            <button type="button" class="opr" onclick="updateInput('/')">/</button>
+        </div>
+        <div class="row">
+            <button type="button" onclick="updateInput('7')">7</button>
+            <button type="button" onclick="updateInput('8')">8</button>
+            <button type="button" onclick="updateInput('9')">9</button>
+            <button type="button" class="opr" onclick="updateInput('*')">*</button>
+        </div>
+        <div class="row">
+            <button type="button" onclick="updateInput('4')">4</button>
+            <button type="button" onclick="updateInput('5')">5</button>
+            <button type="button" onclick="updateInput('6')">6</button>
+            <button type="button" class="opr" onclick="updateInput('+')">+</button>
+        </div>
+        <div class="row">
+            <button type="button" onclick="updateInput('1')">1</button>
+            <button type="button" onclick="updateInput('2')">2</button>
+            <button type="button" onclick="updateInput('3')">3</button>
+            <button type="button" class="opr" onclick="updateInput('-')">-</button>
+        </div>
+        <div class="row">
+            <button type="button" id="plusMinus" onclick="toggleSign()">±</button>
+            <button type="button" onclick="updateInput('0')">0</button>
+            <button type="button" onclick="updateInput('.')">.</button>
+            <button type="button" id="eqBtn" onclick="calculateResult()">=</button>
+        </div>
+    </div>
+
+    <script>
+        let inputBox = document.getElementById('inputbox');
+
+        function updateInput(value) {
+            if (inputBox.value === '0' && value !== '.') {
+                inputBox.value = value;
+            } else {
+                inputBox.value += value;
+            }
+        }
+
+        function clearInput() {
+            inputBox.value = '0';
+        }
+
+        function deleteLastChar() {
+            if (inputBox.value.length > 1) {
+                inputBox.value = inputBox.value.slice(0, -1);
+            } else {
+                inputBox.value = '0';
+            }
+        }
+
+        function calculateResult() {
+            try {
+                inputBox.value = eval(inputBox.value);
+            } catch (e) {
+                inputBox.value = 'Error';
+            }
+        }
+
+        function toggleSign() {
+            if (inputBox.value !== '0') {
+                if (inputBox.value.startsWith('-')) {
+                    inputBox.value = inputBox.value.slice(1);
+                } else {
+                    inputBox.value = '-' + inputBox.value;
+                }
+            }
+        }
+    </script>
+</body>
+</html>
